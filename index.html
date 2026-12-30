@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI企画調査メーカー</title>
+<!-- アイコン：パソコンのタブは埋め込み画像、スマホのホーム画面は同じフォルダの画像 -->
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAADdUlEQVR4AexZX0hTYRTf3XRu6qZlINlDqVFRmT3UksIool6MgnqRtBc16kGsXqwoegij8qUQHwr/vLRRLwWFvfSHkoWKSRS5qLA/PigIrXI3nc3NdexL+djcvef79udO9o3D4fB955zf+Z0ztsO9+tKT7kUtet0i/wgCWg9QTEBMIMoOiK9QlA2MOhw7gTyLVF9hvl5raa+3xlUAAoAADkkNRaAw3/DgfG7dXvPukvQtq9PiKgABQAAHoBgOKAIN+zOzTRImXax8AA5AMdlQBNauMGByxdYHCapOwGzU5ecmtP2kEQCalUFMJa1OwOvTGfQaEADQiT9KpZM7dQLEL2k1D4G+t5+PXeysbrxJy6krjnHZS3i22B8fPXOLvlW1ISGkJeFMmofA095B75QvBOb7T3lg8As5fO36FgwGiY3UkLD71QekM+3GQ8CabaZTzNvZWSZi+wMzxGDSmSYjkz9x5iFAIpNEpxKBJGl5SBkpOQFbSXGGMS2kE8uWWNYVFpBD26YiSWL77zObjFtLikg4k+aZQFlpcUdTnb35BC03zlXlWP7/OjVU77t97Th9q2q3XaqBtEylE2ceAiQySbQgEDYId3/Xm7N7nIetzkMWvPRUFbxvrvK5R8PyqRzwTACWFlhdQtab+V1o+E6T/Klfx7hKBLyyu+/hWPddlXrDrnkIKOxCgUnPxLALULZV1pbXNOCluGwnRI27XoJmEh4CCrtQcMZP4PUGtsySNOsfDEyTcLyeDcN7J6GnIKD1UGI8AUkfumJgCf7bPCRDOtZ/zo+HgMIuZMi0Zq3aCMl7HW3Ozha8DPW8gKicDTtAMwkPAVhaFHahlZUXLGtsOsZlDpjnlR3I33WEqXpw5iEAYQqSZ6vYfPVZ+T1P+X0ZL9vtI+sbHcalyxUyL3gVewILwsTvMCUJKO9C0GzxXAiagBWer5DCLkRg/eK5EGkERvNMAJM3YT6CQMJaHQGIZwIKuxBBEc+FSB9QmmcCqMSJckoNAqM/eF5YRDkDJChqAh9HAlFWwxGOBEURaOma/D3F9s6Lo2I6BOAAlD6JZKMIfB0LHLz8q/2J9/m76YEhf1wFIAAI4AA0UtH0OYoABLjlYOsj7+kOua7VE1cBCAACOADFCJYAJpcmPoKAJm2nQMUEqGZoYooJaNJ2ClTzCVC1cJl/AQAA//+oR8n1AAAABklEQVQDAJKXAG7zfaBrAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="description" content="思いついた企画の案を3つまで並べ、AIの下調べ1回で見込みを見分けて、直して、もう一度試せる無料ツール">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#edf0f3,#10161f);--card:light-dark(#fff,#19212d);--ink:light-dark(#14233a,#e6ecf5);--sub:light-dark(#4b5a72,#a5b1c4);--line:light-dark(#dde3ea,#2b3646);--edge:light-dark(#cbd4df,#38465a);--mid:light-dark(#8090a6,#6f7f95);--top:#14233a;--topS:#c9d4e4;--good:light-dark(#1b4f9c,#8fb8f5);--bad:light-dark(#963400,#ffb487);--badS:light-dark(#fff3ea,#2b1d15);--sel:light-dark(#e4ecf7,#243449);--soft:light-dark(#edf2f8,#202b3a);--link:light-dark(#1b4f9c,#8fb8f5);--pri:light-dark(#14233a,#dfe8f5);--onpri:light-dark(#fff,#14233a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo UI",Meiryo,system-ui,sans-serif;line-break:strict}h1,h2{text-wrap:balance;word-break:auto-phrase}
+h1{margin:0;font-size:clamp(23px,2.7vw,32px);line-height:1.38;outline:none}h2{margin:0;font-size:20px;line-height:1.4}h3{margin:0;font-size:16px}p{margin:0}a{color:var(--link)}
+.sub{color:var(--sub)}.small{font-size:14px}
+button,.btn{font:inherit;min-height:46px;padding:9px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.4}
+button:hover:not(:disabled){background:var(--soft)}button.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:700}button.pri:hover:not(:disabled){opacity:.88;background:var(--pri)}
+button.big{min-height:54px;padding:12px 30px;font-size:17px}button.lnk{border:0;background:none;color:var(--link);text-decoration:underline;padding:6px 2px;min-height:44px;text-align:left}button.lnk:hover:not(:disabled){background:none}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mid);border-radius:6px;padding:9px 11px;width:100%}textarea{line-height:1.5;resize:vertical;display:block}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--good)}
+label.f{display:flex;flex-direction:column;gap:4px}label.f>span{font-weight:700}label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stack{display:flex;flex-direction:column;gap:14px}.sp{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:20px 22px}.dash{border:2px dashed var(--mid);border-radius:8px;padding:20px 22px}
+header{background:var(--top);color:#fff}.hin{max-width:1240px;margin:0 auto;padding:10px clamp(14px,2.4vw,32px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}.brand svg{width:30px;height:30px;flex:none}.lock{font-size:13px;color:var(--topS);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:4px}header button{background:none;border:0;color:var(--topS);padding:8px 14px;min-height:44px}header button:hover:not(:disabled){background:#22354f}header button[aria-current]{background:#fff;color:var(--top);font-weight:700}header button[aria-current]:hover{background:#fff}header button:disabled{color:#8394ad;cursor:not-allowed}header .tool{border:1px solid #5a6f8f;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:28px clamp(14px,2.4vw,32px) 36px;display:flex;flex-direction:column;gap:22px}
+.demo{background:var(--sel);border-radius:8px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
+.g{color:var(--good);font-weight:700}.c{color:var(--bad);font-weight:700}.u{color:var(--sub);font-weight:700}
+.vd{font-size:19px;font-weight:700;line-height:1.35}.vd.go{color:var(--good)}.vd.fix{color:var(--bad)}.vd.chk,.vd.hold{color:var(--sub)}
+.wrap{overflow-x:auto}table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border:1px solid var(--edge);border-radius:8px;font-size:15px;line-height:1.55;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:11px 15px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td,thead th+th{border-left:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}tbody tr:last-child>*{border-bottom:0}thead .n{font-size:17px}thead .w{font-weight:400;color:var(--sub);font-size:14px}
+tr.top>*{background:var(--soft)}td.now,th.now{background:var(--sel)}
+td button.lnk{min-height:32px;padding:2px 0;font-size:14px}.ex{font-size:14px;color:var(--sub)}
+.stale{border-radius:6px;background:var(--badS);padding:8px 12px;font-weight:400;font-size:14px;margin-top:6px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.tabs button{padding:8px 4px;border-color:var(--mid);line-height:1.45}.tabs button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px;font-weight:700}.tabs .vs{display:block;font-size:14px;font-weight:700}.vs.go{color:var(--good)}.vs.fix{color:var(--bad)}.vs.chk,.vs.hold{color:var(--sub)}
+.li{padding:12px 0;border-bottom:1px solid var(--line)}.li:first-child{padding-top:0}.li:last-child{border-bottom:0;padding-bottom:0}.li .hd{display:flex;justify-content:space-between;gap:10px}
+.opt{display:block;width:100%;text-align:left;border-color:var(--mid);padding:12px 16px}.opt b{display:block}.opt span{color:var(--sub);font-size:14px}
+ol.q{margin:0;padding-left:1.5em}ol.q li{margin:6px 0}ul.p{margin:4px 0 0;padding:0;list-style:none}ul.p li{margin:3px 0}
+.dark{background:#14233a;color:#fff;border-radius:8px;padding:20px 24px}.dark a{color:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 inherit;font-family:inherit;margin:0;background:var(--soft);border-radius:6px;padding:14px 16px;max-height:420px;overflow:auto}summary{cursor:pointer;color:var(--link);text-decoration:underline;padding:8px 0;width:max-content}
+.msg{border-radius:8px;padding:14px 18px;background:var(--badS);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dlg{position:fixed;inset:0;background:rgba(10,16,26,.55);display:grid;place-items:center;padding:14px;z-index:20}.dlg>div{background:var(--card);border-radius:10px;width:min(680px,100%);max-height:92vh;display:flex;flex-direction:column}.dlg h2{padding:18px 22px 6px}.dlg .mb{padding:6px 22px 18px;overflow:auto;display:flex;flex-direction:column;gap:14px}.dlg .mf{padding:12px 22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.ev{border-top:1px solid var(--line);padding:10px 0 0}.ev .m{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+#toast{position:fixed;width:max-content;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 18px;z-index:40;max-width:92vw;display:flex;gap:14px;align-items:center}#toast button{min-height:36px;padding:3px 12px;background:none;color:inherit;border-color:currentColor}
+footer{max-width:1240px;margin:0 auto;padding:0 clamp(14px,2.4vw,32px) 40px;color:var(--sub);font-size:14px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:760px){.lt{display:none}nav{order:3;width:100%;justify-content:space-between}.brand{font-size:17px}.hin{gap:4px 10px}header button{padding:7px 9px;font-size:15px}main{padding-top:20px;gap:18px}.card,.dash{padding:16px}button.big{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="none"/><rect x="9" y="7" width="30" height="34" rx="3" fill="#fff"/><g fill="#5b7597"><rect x="13" y="12" width="6" height="6" rx="1"/><rect x="21" y="12" width="14" height="6" rx="1"/><rect x="13" y="21" width="6" height="6" rx="1"/><rect x="13" y="30" width="6" height="6" rx="1"/><rect x="21" y="30" width="14" height="6" rx="1"/></g><rect x="21" y="21" width="14" height="6" rx="1" fill="#ffb37a" stroke="#c2510c" stroke-width="1.6"/></svg><span>AI企画調査メーカー</span><span class="lock" title="このページは外部と通信しません">🔒<span class="lt"> 外部通信なし</span></span></div>
+<nav aria-label="手順" id="nav"></nav>
+<div class="row"><button type="button" class="tool" id="bFile" aria-label="保存・読み込み">保存<span class="lt">・読み込み</span></button></div>
+</div></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<div id="dlg"></div><div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const VERSION='2.0.0';
+const PROMO={url:'',label:'有料版はこちら'};
+/* ===== 決まりごと ===== */
+/* 見る7つのこと：id・名前・見ること・良い材料・心配な材料 */
+const VIEW=[
+['pain','困りごとの強さ','困りごと','困っている人の割合や、かかっている手間・お金','困っている割合か、手間・損の大きさが数字で分かる','困っている人が少ない、または軽い'],
+['num','お客様の数','お客様の数','当てはまる会社や人の数。増えているか減っているか','商品として成り立ちそうな数がある、または増えている','数が少ない、または減っている'],
+['alt','今の代わりの手段','代わりの手段','お客様が商品を買わずに今どう済ませているか（紙・Excel・手作業など）と、その不満','今のやり方に、はっきりした不満や手間がある','今のやり方で足りている'],
+['comp','競合','競合','同じ困りごとを解決する商品やサービス。これから入ってきそうな会社も','似た商品はあるが、この案が勝てそうなちがいがある','同じお客様に、同じ解決のしかたの商品がすでに広く使われている'],
+['price','価格','価格','似た商品のいちばん安い価格と、料金の単位（月額・1人あたり・買い切りなど）。お客様が払えそうな額の手がかり','似た商品にお金が払われていて、値段を付ける余地がある','無料や格安の商品が中心で、お金をもらいにくい'],
+['tail','追い風','追い風','需要を増やしている変化（法律、技術、社会や景気）。いつからの変化か','時期の分かる変化が、この案を後押ししている','後押しする変化が弱い、または終わりかけている'],
+['head','向かい風','向かい風','広がるのを止めそうな変化（法律、技術、社会や景気）','調べたうえで、大きな向かい風が見当たらない','規制、費用の上昇、人手不足などが、広がるのを止めそう']
+].map(a=>({id:a[0],name:a[1],key:a[2],see:a[3],g:a[4],c:a[5]}));
+const vw=id=>VIEW.find(v=>v.id===id);
+const MARK={g:['○','良い材料'],c:['△','心配な材料'],u:['？','まだ分からない']};
+const NEXT={go:'進めてみる',fix:'1か所直す',chk:'先に確かめる',hold:'いったん置く'};
+const FIELD={who:'だれの',pain:'どんな困りごとを',how:'どう解決するか'};
+/* 企画書の24項目。外の調査15は、7つのこととつながる。中の検討9は、社内で決める */
+const OUT=[['市場',[['市場規模と伸び','num'],['顧客の分け方','num'],['需要が変わるきっかけ','tail']]],['顧客',[['困りごと','pain'],['買う理由・買わない理由','alt'],['今の代わりの手段','alt']]],['競合',[['主な競合の一覧','comp'],['機能とサービスの比較','comp'],['新規参入と代替品','comp']]],['価格',[['競合の価格表','price'],['課金のしかた','price'],['払ってもよい額','price']]],['外部環境',[['法律と規制','env'],['技術の変化','env'],['社会と景気の変化','env']]]];
+const INN=[['自社',['強みと使える資産','既存商品との食い合い','売る力と提供体制']],['採算',['売上の試算','費用と投資の回収','前提を変えたときの幅']],['リスク',['主なリスク','やめる条件','日程と体制']]];
+
+/* ===== 小さな道具 ===== */
+const $=id=>document.getElementById(id);
+function h(tag,at,...ch){const e=document.createElement(tag);for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else e.setAttribute(k,v===true?'':v)}add(e,...ch);return e}
+function add(e,...ch){for(const c of ch.flat(9))if(c!=null&&c!==false&&c!=='')e.append(c)}
+const put=(e,...ch)=>{e.replaceChildren();add(e,...ch)};
+const btn=(t,fn,cl,at)=>h('button',{type:'button',class:cl,onclick:fn,...at},t);
+let tT;function toast(t,label,fn){clearTimeout(tT);const e=$('toast');put(e,h('span',{},t),label&&btn(label,()=>{e.hidden=true;fn()}));e.hidden=false;tT=setTimeout(()=>e.hidden=true,label?8000:3200)}
+let backTo=null;
+function dialog(title,body,foot){if(!$('dlg').firstChild)backTo=document.activeElement;const box=h('div',{role:'dialog','aria-modal':'true','aria-label':title},h('h2',{},title),h('div',{class:'mb'},body),h('div',{class:'mf'},foot||btn('閉じる',closeDlg)));
+  put($('dlg'),h('div',{class:'dlg',onclick:e=>{if(e.target===e.currentTarget)closeDlg()}},box));const f=box.querySelector('input,textarea,select,button');if(f)f.focus()}
+function closeDlg(){put($('dlg'));if(backTo&&backTo.isConnected)backTo.focus();backTo=null}
+addEventListener('keydown',e=>{const d=$('dlg');if(!d.firstChild)return;if(e.key==='Escape')closeDlg();else if(e.key==='Tab'){const f=[...d.querySelectorAll('button,input,textarea,select,a[href],summary')].filter(x=>!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+async function copy(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=h('textarea',{value:t,style:'position:fixed;top:0;opacity:0'});document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e2){}a.remove()}
+  if(ok)toast(msg||'コピーしました');else{const a=h('textarea',{rows:12,readonly:true,'aria-label':'コピーする文',value:t});dialog('この文をコピーしてください',[h('p',{},'自動でコピーできませんでした。下の文をすべて選んで、コピーしてください。'),a]);a.focus();a.select()}}
+function download(name,text){const a=h('a',{href:'data:application/json;charset=utf-8,'+encodeURIComponent(text),download:name});document.body.append(a);a.click();a.remove()}
+const cut=(s,n)=>{s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
+
+/* ===== データ ===== */
+const blank=()=>({who:'',pain:'',how:'',ai:false,res:null,old:null,stale:false,prev:null});
+const fresh=()=>({v:2,view:'ideas',ask:true,cur:0,ideas:[blank(),blank(),blank()],log:[],memo:'',want:[]});
+const KEY='kikaku-chosa:v2',KEYP='kikaku-chosa:v2:keep';
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const okUrl=(u,demo)=>{try{const x=new URL(u);if(!/^https?:$/.test(x.protocol)||!x.hostname.includes('.'))return false;if(/(^|\.)example\.(com|org|net|jp)$/.test(x.hostname))return !!demo;if(/(^|\.)google\.[a-z.]+$/.test(x.hostname)&&/^\/(search|url)?$/.test(x.pathname))return false;return true}catch(e){return false}};
+const isEx=u=>/^https?:\/\/example\.com\b/.test(u);
+function cleanRes(r){if(!r||typeof r!=='object')return null;const o={name:str(r.name,40),risk:str(r.risk,120),qs:[],fix:[],items:[],v:{}};
+  for(const q of Array.isArray(r.qs)?r.qs.slice(0,3):[])if(str(q,120))o.qs.push(str(q,120));
+  for(const f of Array.isArray(r.fix)?r.fix.slice(0,3):[])if(f&&FIELD[f.f]&&str(f.t,120))o.fix.push({f:f.f,t:str(f.t,120)});
+  for(const p of Array.isArray(r.items)?r.items.slice(0,5):[])if(p&&str(p.n,60))o.items.push({n:str(p.n,60),p:str(p.p,40),d:str(p.d,120),u:okUrl(p.u,true)?p.u.slice(0,900):''});
+  for(const w of VIEW){const x=r.v&&r.v[w.id]||{};o.v[w.id]={m:'gcu'.includes(x.m)&&x.m?x.m:'u',t:str(x.t,120),ev:(Array.isArray(x.ev)?x.ev.slice(0,5):[]).filter(e=>e&&typeof e==='object').map(e=>({t:str(e.t,300),p:str(e.p,120),y:str(e.y,30),u:okUrl(e.u,true)?e.u.slice(0,900):''})),down:!!x.down,none:!!x.none,me:!!x.me}}return o}
+function cleanIdea(i){const o=blank();if(!i||typeof i!=='object')return o;for(const f in FIELD)o[f]=str(i[f],200);o.ai=!!i.ai;o.res=cleanRes(i.res);
+  const snap=s=>s&&typeof s==='object'&&s.res?{who:str(s.who,200),pain:str(s.pain,200),how:str(s.how,200),res:cleanRes(s.res)}:null;o.old=snap(i.old);o.prev=snap(i.prev);o.stale=!!i.stale&&!!o.old;return o}
+function cleanS(d){if(!d||typeof d!=='object'||!Array.isArray(d.ideas))return null;const s=fresh();s.ideas=[0,1,2].map(i=>cleanIdea(d.ideas[i]));s.ask=d.ask!==false;s.memo=str(d.memo,2000);s.want=Array.isArray(d.want)?[0,1,2].filter(n=>d.want.includes(n)):[];s.cur=[0,1,2].includes(d.cur)?d.cur:0;
+  s.log=(Array.isArray(d.log)?d.log.slice(-60):[]).filter(l=>l&&typeof l==='object').map(l=>({t:str(l.t,160),r:str(l.r,160)}));s.view=['ideas','ask','compare','diff','road'].includes(d.view)?d.view:'ideas';if(!s.ideas.some(i=>i.res)&&s.view!=='ask')s.view='ideas';if(s.view==='diff'&&!s.ideas[s.cur].prev)s.view='compare';return s}
+const store=k=>{try{return k?localStorage:sessionStorage}catch(e){return null}};
+let keep=false;try{keep=localStorage.getItem(KEYP)==='1'}catch(e){}
+function load(){try{const t=store(keep)&&store(keep).getItem(KEY);return t?cleanS(JSON.parse(t)):null}catch(e){return null}}
+let S=load()||fresh(),OWN=null; /* 見本を見ている間、自分の案は OWN に置いておく */
+const isDemo=()=>OWN!==null;
+function save(){if(isDemo())return;try{store(keep).setItem(KEY,JSON.stringify(S))}catch(e){}}
+const filled=i=>!!(i.who.trim()||i.pain.trim()||i.how.trim());
+const nameOf=n=>{const i=S.ideas[n];return i.res&&i.res.name||cut(i.how||i.pain||i.who,18)||'（まだ書いていません）'};
+const have=()=>[0,1,2].filter(n=>S.ideas[n].res);
+
+/* ===== 次の一手 ===== */
+function count(res){const c={g:0,c:0,u:0};for(const w of VIEW)c[res.v[w.id].m]++;return c}
+function next(res){const n=count(res),p=res.v.pain.m,k=res.v.comp.m;if(n.c>=4)return'hold';if(n.u>=3||p==='u'||k==='u')return'chk';if(p==='g'&&k==='g'&&n.g>=4&&n.c<=2)return'go';return'fix'}
+function why(res){const k=next(res),li=m=>VIEW.filter(w=>res.v[w.id].m===m).map(w=>w.name).join('・'),n=count(res);
+  if(k==='go')return`良い材料が${n.g}つ`+(n.c?`。心配は${li('c')}`:'');if(k==='hold')return`心配な材料が${n.c}つ`;if(k==='chk')return`まだ分からない：${li('u')}`;return`心配：${li('c')||'なし'}`}
+
+/* ===== 指示文 ===== */
+/* want：頼んだのに答えがまだの案（途中で切れたとき） */
+const targets=()=>{if(S.want.length)return S.want.filter(n=>filled(S.ideas[n]));const a=[0,1,2].filter(n=>filled(S.ideas[n])),need=a.filter(n=>!S.ideas[n].res||S.ideas[n].stale);return need.length?need:a};
+const aiSlots=()=>S.want.length?S.want.filter(n=>!filled(S.ideas[n])):S.ask&&!have().length?[0,1,2].filter(n=>!filled(S.ideas[n])):[];
+function changed(i){return i.old?Object.keys(FIELD).filter(f=>i.old[f].trim()!==i[f].trim()):[]}
+function shape(n,ai){return `【案${n+1}】商品の短い名前（15字以内）
+`+(ai?`だれの｜30字以内
+どんな困りごとを｜40字以内
+どう解決するか｜40字以内
+`:'')+VIEW.map(w=>w.id==='comp'?`競合｜判定｜ひとこと
+似た商品｜会社名と商品名｜いちばん安い価格｜この案とのちがい｜URL`:`${w.key}｜判定｜ひとこと
+根拠｜分かった事実｜ページの名前｜いつの情報か｜URL`).join('\n')+`
+危ない思い込み｜外れたら、この案が成り立たなくなる前提を1つ
+聞くこと｜お客様に会って確かめる質問（全部で3行）
+直し方｜だれの｜変えたあとの文
+直し方｜どう解決するか｜変えたあとの文`}
+function prompt(){const t=targets(),ai=aiSlots(),all=[...t,...ai].sort();const one=x=>x.trim().replace(/\s*\n\s*/g,' ')||'（まだ決めていません。自然なものを補って調べてください）';
+  const ref=[0,1,2].filter(x=>filled(S.ideas[x])).map(x=>'案'+(x+1)+(t.includes(x)?'':`（${one(S.ideas[x].who)}に、${one(S.ideas[x].how)}）`)).join('・');
+  const list=all.map(n=>{if(ai.includes(n))return`案${n+1}
+- あなたが考えてください。${ref}の、お客様か解決のしかたを変えた案にします`;const i=S.ideas[n],ch=changed(i);let s=`案${n+1}
+- だれの：${one(i.who)}
+- どんな困りごとを：${one(i.pain)}
+- どう解決するか：${one(i.how)}`;
+    if(i.stale&&ch.length){const bad=VIEW.filter(w=>i.old.res.v[w.id].m!=='g').map(w=>w.key);s+=`
+- 前回から変えた所：「${ch.map(f=>FIELD[f]).join('」「')}」（前は「${ch.map(f=>one(i.old[f])).join('」「')}」）`+(bad.length?`
+- 前回、心配または不明だったこと：${bad.join('、')}。ここが変わるかを、特によく調べてください`:'')}return s}).join('\n\n');
+  return`商品企画の下調べをお願いします。企画書を書く前に、次の案に見込みがあるかを見分けるためです。
+
+# 守ること
+1. はじめに必ずウェブ検索をしてから答えてください。「検索してよいですか」などの確認や質問は不要です。${all.length>1?`${all.length}つの案を、`:''}途中で止めずに最後まで一度に出してください
+2. 案をほめないでください。有利な事実と同じだけ、不利な事実も探してください
+3. 数字・会社名・価格は、実際に開いたページにあるものだけを書いてください。URLを想像で作らないでください
+4. ぴったりの数字がないときは、いちばん近い市場や商品の数字を使い、何の数字かを書いてください
+5. それでも見つからないときは、判定を「不明」にして、ひとことに「調べた言葉：〇〇」と書いてください
+
+# 調べる案
+${list}
+
+# 案ごとに見ること（7つ）と、判定の目安
+${VIEW.map(w=>`- ${w.key}：${w.see}
+  良い＝${w.g}／心配＝${w.c}`).join('\n')}
+
+# 答え方
+- 先に、案ごとの結論を1行ずつ、ふつうの文で書いてください
+- そのあと、下の形を1つのコードブロックに入れて、${all.map(n=>'案'+(n+1)).join('・')}の${all.length>1?'順に全部':'分を'}書いてください。項目の名前と「｜」の区切りは変えないでください
+- 「判定」は、良い・心配・不明 のどれか1つ。「ひとこと」は30字以内で、数字があれば入れる
+- 「根拠」の行は、項目ごとに1〜2行。「似た商品」の行は、案ごとに2〜3行
+- 「聞くこと」は「欲しいですか」ではなく、最近あったことや、今していることを聞く質問にする
+- 向かい風を「良い」にするときも、確かめたページを「根拠」に書いてください
+- 「直し方」は、心配な所を減らすために変える案。1行につき1か所だけ変える
+
+${all.map(n=>shape(n,ai.includes(n))).slice(0,1).join('')}${all.length>1?`
+
+（続けて ${all.slice(1).map(n=>`【案${n+1}】`+(ai.includes(n)&&!ai.includes(all[0])?'（名前のすぐ下に「だれの｜」「どんな困りごとを｜」「どう解決するか｜」の3行も書く）':'')).join('、')} も同じ形で書く）`:''}`}
+const FOLLOW='確認は不要です。ウェブ検索をして、最初にお願いした形のコードブロックで、すべての案を最後まで出してください。見つからない項目は「不明」と書いてください。';
+
+/* ===== 答えの読み取り ===== */
+const num1=s=>'１２３'.includes(s)?'１２３'.indexOf(s)+1:+s;
+function tidy(t){return String(t).replace(/\r\n?/g,'\n').replace(/:contentReference\[[^\]]*\]\{[^}]*\}/g,'').replace(/【\d+[†:][^】]*】/g,'').replace(/\uE200[^\uE201]*\uE201/g,'').replace(/\[([^\[\]\n]*)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>/^https?:/.test(a)||!a?u:`${a}｜${u}`).replace(/\[\^?\d+\]/g,'').replace(/[\u200b\u2060\ufeff]/g,'')}
+const URLRE=/https?:\/\/[^\s｜|<>"「」（）、。\]】]+/g;
+const fixUrl=u=>u.replace(/[)\]}>,.;*`]+$/,'').replace(/([?&])utm_source=(chatgpt|openai|copilot|gemini|perplexity)[^&#]*(&|(?=#)|$)/,(m,a,b,c)=>c==='&'?a:'');
+function judge(s){const g=/良|[○◯〇⭕]/.test(s),c=/心配|[△×✕]|悪い/.test(s);if(/不明|分から|わから|[?？]/.test(s))return'u';return g&&!c?'g':c&&!g?'c':null}
+function parse(text,demo){const bl=[];let b=null,cur=null,last=null;
+  for(let raw of tidy(text).split('\n')){let l=raw.replace(/^[\s>*•・#\-–—|]+/,'').replace(/\*\*/g,'').replace(/[\s|]+$/,'').trim();if(!l||/^`{3}/.test(l)||/^[:\-|\s]+$/.test(l))continue;
+    const m=l.match(/^[【\[「〔]?\s*案\s*([1-3１-３])\s*[】\]」〕]?\s*[:：｜|]?\s*(.*)$/);
+    if(m&&(/^[【\[「〔]/.test(l)||!/^[のはをがもと]/.test(m[2]))){b={n:num1(m[1])-1,name:cut(m[2].replace(/[（(]AIの案[)）]/,''),40),f:{},v:{},items:[],qs:[],fix:[],risk:''};bl.push(b);cur=last=null;continue}
+    if(!b)continue;
+    const urls=(l.match(URLRE)||[]).map(fixUrl).filter(u=>okUrl(u,demo));let body=l.replace(URLRE,'');let p=body.split(/[｜|\t]/).map(x=>x.trim().replace(/^[「（(]\s*[)）」]$/,''));
+    if(p.length<2){const q=body.match(/^([^:：]{2,14})[:：]\s*(.*)$/);if(q)p=[q[1].trim(),...q[2].split(/[:：／]/).map(x=>x.trim())]}
+    const k=p[0].replace(/^\d+[.．)）]?\s*/,'').replace(/[「」\s]/g,''),rest=p.slice(1),txt=rest.filter(Boolean);
+    if(!txt.length&&urls.length&&last&&!last.u){last.u=urls[0];if(last.up)last.up();continue}
+    if(/^だれの/.test(k)){b.f.who=cut(txt[0],200);continue}if(/^どんな困りごと/.test(k)){b.f.pain=cut(txt[0],200);continue}if(/^どう解決/.test(k)){b.f.how=cut(txt[0],200);continue}
+    if(/思い込み|^危ない/.test(k)){b.risk=cut(txt.join(' '),120);continue}
+    if(/^聞くこと|^お客様に聞/.test(k)){const q=txt.join(' ').replace(/^\d+[.．)）]\s*/,'');if(q)b.qs.push(cut(q,120));continue}
+    if(/^直し方/.test(k)){let f=/だれ|誰/.test(txt[0]||'')?'who':/困りごと/.test(txt[0]||'')?'pain':/解決/.test(txt[0]||'')?'how':null,t=txt.slice(1).join(' ');if(f&&t)b.fix.push({f,t:cut(t,120)});continue}
+    if(/^似た商品/.test(k)){if(txt.length){const it={n:cut(rest[0],60),p:cut(rest[1]||'',40),d:cut(rest[2]||'',120),u:urls[0]||''};if(it.n){b.items.push(it);last=it}}continue}
+    if(/^(根拠|出典)/.test(k)){if(!cur)continue;const e={t:cut(rest[0]||'',300),p:cut(rest[1]||'',120),y:cut(rest[2]||'',30),u:urls[0]||''};if(e.t||e.u){cur.ev.push(e);last=e;for(const u of urls.slice(1))cur.ev.push({t:e.t,p:'',y:e.y,u})}continue}
+    const w=VIEW.find(w=>k.startsWith(w.key)||k.startsWith(w.name.replace(/\s/g,''))||(w.id==='alt'&&/代わり/.test(k)));
+    if(w){const j=judge(txt[0]||'');if(!j)continue;cur=b.v[w.id]={m:j,t:cut(txt.slice(1).join(' ')||(/^(良い|心配|不明)/.test(txt[0])?txt[0].replace(/^(良い|心配|不明)(材料|な材料)?[。、\s（(]*/,'').replace(/[)）]$/,''):''),120),ev:[]};last=null;for(const u of urls)cur.ev.push({t:'',p:'',y:'',u})}}
+  const best={};for(const x of bl){const c=Object.keys(x.v).length;if(c&&(!best[x.n]||c>=Object.keys(best[x.n].v).length))best[x.n]=x}
+  return Object.values(best)}
+const stalled=t=>/(検索|調査|進め|調べ)[^。\n]{0,24}(ますか|でしょうか|ましょうか|よろしい|いいですか)/.test(t);
+function toRes(x){const r={name:x.name,risk:x.risk,qs:x.qs.slice(0,3),fix:x.fix.slice(0,3),items:x.items.slice(0,3),v:{}};
+  for(const w of VIEW){const a=x.v[w.id]||{m:'u',t:'',ev:[],none:true},o={m:a.m,t:a.t,ev:a.ev.slice(0,4),none:!!a.none,down:false};
+    const src=o.ev.some(e=>e.u)||(w.id==='comp'&&r.items.some(p=>p.u))||(w.id==='price'&&r.items.some(p=>p.u&&/\d|[０-９]|無料|円/.test(p.p)));
+    if(o.m!=='u'&&!src){o.m='u';o.down=true}r.v[w.id]=o}return cleanRes(r)}
+/* 読み取った答えを案に入れる。返すのは、入った案と足りない案 */
+function take(text,demo){const got=parse(text,demo),t=targets(),ai=aiSlots(),want=[...t,...ai];if(got.length===1&&want.length===1&&got[0].n!==want[0])got[0].n=want[0];
+  const done=[];for(const x of got){const i=S.ideas[x.n],isAi=!filled(i);if(isAi&&!(x.f.who||x.f.how||x.f.pain))continue;const before=i.old&&i.stale?i.old:null;
+    if(isAi){i.who=x.f.who||'';i.pain=x.f.pain||'';i.how=x.f.how||'';i.ai=true}
+    i.res=toRes(x);if(before){i.prev=before;const f=Object.keys(FIELD).filter(f=>before[f].trim()!==i[f].trim());S.log.push({t:`案${x.n+1}の「${f.map(y=>FIELD[y]).join('」「')}」を変えた`,r:`「${NEXT[next(before.res)]}」から「${NEXT[next(i.res)]}」へ`})}i.old=null;i.stale=false;done.push({n:x.n,diff:!!before,none:VIEW.filter(w=>i.res.v[w.id].none).length})}
+  if(done.length&&!done.some(d=>d.diff))S.log.push({t:done.map(d=>'案'+(d.n+1)).join('・')+'を調べた',r:done.map(d=>`案${d.n+1}「${NEXT[next(S.ideas[d.n].res)]}」`).join('、')});
+  const miss=done.length?want.filter(n=>!done.some(d=>d.n===n)):want;if(done.length)S.want=miss;return{done,miss}}
+
+/* ===== 画面 ===== */
+const narrow=matchMedia('(max-width:760px)');
+let paste='',msg=null,CI=0,SHOW=1;
+function go(v){S.view=v;msg=null;save();render();scrollTo(0,0);const t=document.querySelector('main h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+const NAV=[['ideas','1 案を書く'],['ask','2 AIに聞く'],['compare','3 見比べる'],['road',h('span',{},h('span',{class:'lt'},'企画書までの'),'道筋')]];
+function render(){const any=have().length>0,wr=S.ideas.some(filled);
+  put($('nav'),NAV.map(([k,t])=>{const on=S.view===k||(k==='compare'&&S.view==='diff');return btn(k==='road'?t.cloneNode(true):t,()=>go(k),null,{'aria-label':k==='road'&&'企画書までの道筋','aria-current':on&&'step',disabled:(k==='ask'&&!wr)||((k==='compare'||k==='road')&&!any)})}));
+  put($('app'),isDemo()&&h('div',{class:'demo'},h('span',{},h('b',{},'見本を見ています。'),'会社も数字も架空のものです。'),btn('自分の案で始める',leaveDemo,'pri')),{ideas:vIdeas,ask:vAsk,compare:vCompare,diff:vDiff,road:vRoad}[S.view]())}
+const markEl=(m,x)=>h('span',{class:m},MARK[m].join(' ')+(x||''));
+
+function startDemo(){OWN=S;S=demoState();go('compare')}
+function leaveDemo(){if(isDemo()){S=OWN;OWN=null}paste='';go(have().length?'compare':'ideas')}
+function onlyOwn(){dialog('自分の案で使えます',h('p',{},'見本では、案1に用意した2つの直し方だけ試せます。ほかの直し方は、自分の案で始めると使えます。'),[btn('見本に戻る',closeDlg),btn('自分の案で始める',()=>{closeDlg();leaveDemo()},'pri')])}
+
+/* 1 案を書く */
+const PH=[['例：従業員50人以下の会社の総務担当','例：備品の置き場所が分からず、探すのに時間がかかる','例：写真を撮るだけで、置き場所を記録できるアプリ'],['例：機材を貸し出す会社の現場担当','例：貸した機材が、期限までに戻ってこない','例：返却日が近づくと、自動で知らせる札'],['例：保育園の先生','例：消耗品の買い忘れが多い','例：残りが減ると買い物リストができる棚札']];
+function edit(n,f,val){const i=S.ideas[n];if(i.res&&!i.old)i.old={who:i.who,pain:i.pain,how:i.how,res:i.res};i[f]=val;S.want=[];if(i.old){i.stale=changed(i).length>0;if(!i.stale)i.old=null}i.ai=i.ai&&!i.stale;save()}
+function undo(n){const i=S.ideas[n];if(!i.old)return;Object.assign(i,{who:i.old.who,pain:i.old.pain,how:i.old.how,res:i.old.res,old:null,stale:false});save();render();toast('直す前の文に戻しました')}
+function vIdeas(){const ro=isDemo(),err=h('div',{role:'alert'});
+  const enough=()=>{const a=S.ideas.filter(filled);if(!a.length)return'案を1つ書いてください。';const k=S.ideas.findIndex(i=>filled(i)&&!(i.who.trim()&&(i.pain.trim()||i.how.trim())));return k<0?'':`案${k+1}に、「だれの」と、もう1つの欄を書いてください。`};
+  const cards=S.ideas.map((i,n)=>{const empty=!filled(i);
+    const paint=()=>{const st=box.querySelector('.stale');if(st)st.hidden=!i.stale};
+    const box=h('section',{class:'card stack','aria-label':'案'+(n+1)},h('div',{class:'row',style:'justify-content:space-between;min-height:46px'},h('h2',{},'案'+(n+1)+(i.ai?'（AIが出した案）':'')),!ro&&!empty&&btn('消す',()=>{const b=JSON.stringify(S.ideas[n]);S.ideas[n]=blank();S.want=[];save();render();toast(`案${n+1}を消しました`,'元に戻す',()=>{S.ideas[n]=cleanIdea(JSON.parse(b));save();render()})},'lnk')),
+      Object.keys(FIELD).map((f,x)=>h('label',{class:'f'},h('span',{},FIELD[f]),h('textarea',{rows:2,maxlength:200,placeholder:PH[n][x],value:i[f],readonly:ro,oninput:e=>{const was=filled(i);edit(n,f,e.target.value);paint();if(was!==filled(i))hint();navSync()}}))),
+      h('div',{class:'stale',hidden:!i.stale},'文を変えたので、調べ直すと前の結果と比べられます。'));return box});
+  const cnt=narrow.matches&&!ro?Math.max(SHOW,1+Math.max(0,...S.ideas.map((i,n)=>filled(i)?n:0))):3;
+  const ask=h('label',{class:'ck'},h('input',{type:'checkbox',checked:S.ask,disabled:ro,onchange:e=>{S.ask=e.target.checked;save()}}),h('span',{},'書いていない案は、AIに考えてもらう',h('span',{class:'sub small',style:'display:block'},'お客様か解決のしかたを変えた案が入り、すぐに見比べられます')));
+  const hintBox=h('div',{});const hint=()=>{hintBox.hidden=!!have().length||S.ideas.every(filled)};hint();hintBox.append(ask);
+  const navSync=()=>{const b=$('nav').children[1];if(b)b.disabled=!S.ideas.some(filled)};
+  return[h('div',{class:'sp'},h('div',{style:'flex:1 1 480px'},h('h1',{},'その企画、見込みがありそうですか？'),h('p',{style:'margin-top:8px'},'思いついた案を3つまで書くと、AIの下調べで見比べられます。1つだけでも始められます。')),!ro&&btn('見本の結果を見る（AIは使いません）',startDemo)),
+    h('div',{class:'g3'},cards.slice(0,cnt)),cnt<3&&btn('案を足す',()=>{SHOW=cnt+1;render();const x=document.querySelectorAll('main section textarea')[cnt*3];if(x)x.focus()}),hintBox,err,
+    h('div',{class:'row',style:'gap:12px 22px'},btn('AIへの指示文を作る',()=>{if(ro)return go('ask');const e=enough();if(e){put(err,h('div',{class:'msg'},e));return}go('ask')},'pri big'),h('span',{class:'sub small',style:'flex:1 1 320px'},'書いた内容が、このページから自動で送られることはありません。指示文をAIに貼ると、そのAIの会社に送られます。社外に出せない言葉は書かないでください。'))]}
+
+/* 2 AIに聞く */
+function vAsk(){const ro=isDemo(),t=ro?[0,1,2]:targets(),ai=ro?[]:aiSlots(),st=ro?[]:t.filter(n=>S.ideas[n].stale),p=ro?demoPrompt():prompt();
+  const ta=h('textarea',{rows:9,placeholder:ro?'見本では、用意した答えを使います':'ここに貼る',value:ro?'':paste,readonly:ro,'aria-label':'AIの答え',oninput:e=>{paste=e.target.value}});
+  const read=()=>{if(ro){go('compare');return}if(!paste.trim()){msg={t:'AIの答えを貼ってから押してください。'};render();return}const r=take(paste);
+    if(!r.done.length){msg=stalled(paste)?{t:'AIが、調べる前に確認を聞いて止まっているようです。下の一言をAIに送ってください。',c:FOLLOW}:{t:'答えを読み取れませんでした。「【案1】」から始まる部分が入っているか確かめてください。入っていなければ、下の一言をAIに送ってください。',c:FOLLOW};render();return}
+    save();const miss=r.miss,part=r.done.filter(d=>d.none);paste='';
+    if(miss.length){msg={t:`${r.done.map(d=>'案'+(d.n+1)).join('・')}を読み取りました。${miss.map(n=>'案'+(n+1)).join('・')}の答えがまだありません。`,c:`${miss.map(n=>'案'+(n+1)).join('・')}の答えがまだです。確認は不要なので、同じ形のコードブロックで、${miss.map(n=>'【案'+(n+1)+'】').join('と')}だけを最後まで出してください。`+(miss.some(n=>!filled(S.ideas[n]))?'名前のすぐ下に「だれの｜」「どんな困りごとを｜」「どう解決するか｜」の3行も書いてください。':''),ok:true};render();return}
+    const d=r.done.find(x=>x.diff);if(d)S.cur=d.n;else S.cur=pick();CI=S.cur;go(d?'diff':'compare');if(part.length)toast(`答えのない項目は「まだ分からない」にしました`)};
+  return[h('h1',{},st.length?`案${st.map(n=>n+1).join('・')}を、もう一度調べます`:'コピーしてAIに貼り、答えをここに戻します'),
+    st.map(n=>h('div',{class:'card row',style:'justify-content:space-between'},h('div',{},changed(S.ideas[n]).map(f=>h('div',{},h('b',{},FIELD[f]+'：'),h('span',{class:'sub'},S.ideas[n].old[f]||'（なし）'),' → ',h('b',{},S.ideas[n][f]||'（なし）')))),btn('直すのをやめる',()=>{undo(n);if(!S.ideas.some(i=>i.stale))go('compare')}))),
+    msg&&h('div',{class:'msg',role:'alert'},h('span',{},msg.t),h('div',{class:'row'},msg.c&&btn('この一言をコピー',()=>copy(msg.c,'コピーしました。AIに送ってください'),'pri'),msg.ok&&btn('読み取れた分だけで見る',()=>{S.cur=pick();CI=S.cur;go('compare')}))),
+    h('div',{class:'g2'},
+      h('section',{class:'card stack','aria-label':'指示文'},h('h2',{},'AIに貼る指示文'),btn('指示文をコピー',()=>copy(p,'コピーしました。AIに貼って送ってください'),'pri big'),
+        h('p',{},'ウェブ検索ができるAI（ChatGPT・Gemini・Claude・Copilot など）に貼って送ります。答えが出るまで、数分かかることがあります。'),
+        h('p',{class:'sub small'},`調べる案：${[...t,...ai].sort().map(n=>'案'+(n+1)+(ai.includes(n)?'（AIが考える）':'')).join('、')}`),h('details',{},h('summary',{},'指示文の全文を見る'),h('pre',{tabindex:0},p))),
+      h('section',{class:'card stack','aria-label':'答え'},h('h2',{},'AIの答え'),h('p',{},ro?'見本では、用意した答えで結果を見られます。':'答えを丸ごとコピーして、ここに貼ります。コードブロックの部分だけでも読めます。'),!ro&&navigator.clipboard&&navigator.clipboard.readText&&btn('コピーした答えを貼る',async()=>{try{const x=await navigator.clipboard.readText();if(!x.trim())throw 0;paste=x;ta.value=x;toast('貼りました')}catch(e){ta.focus();toast('自動で貼れませんでした。下の枠に貼り付けてください')}}),ta,btn('結果を見る',read,'pri big'))),
+    !ro&&h('div',{class:'row'},h('b',{},'AIが「検索しますか？」で止まったら'),btn('続きを頼む一言をコピー',()=>copy(FOLLOW,'コピーしました。AIに送ってください')))]}
+function pick(){const a=have();return a.find(n=>next(S.ideas[n].res)==='fix')??a.find(n=>next(S.ideas[n].res)==='go')??a[0]??0}
+
+/* 3 見比べる */
+function head(){const a=have().filter(n=>!S.ideas[n].stale),of=k=>a.filter(n=>next(S.ideas[n].res)===k),nm=l=>l.map(n=>'案'+(n+1)).join('と');const g=of('go'),f=of('fix'),c=of('chk');
+  if(g.length)return nm(g)+'は、進めてみる価値がありそうです';if(f.length)return nm(f.slice(0,1))+'を、1か所だけ直してみましょう';if(c.length)return'まだ決められません。先に確かめましょう';return a.length?'今の案は、いったん置くのがよさそうです':'直した案を、もう一度調べましょう'}
+const evs=(res,id)=>res.v[id].ev.length+(id==='comp'?res.items.length:0);
+function cell(n,w,big){const r=S.ideas[n].res,x=r.v[w.id],c=evs(r,w.id);return[!big&&h('div',{},markEl(x.m)),h('div',{},x.t||(x.none?'答えがありません':x.down?'出典のURLがありません':'')),w.id==='comp'&&r.items.length?h('div',{class:'ex'},'例：'+r.items.map(p=>p.n+(p.p?`（${p.p}）`:'')).join('、')):null,btn(c?`根拠を見る（${c}件）`:'くわしく見る',()=>detail(n,w.id),'lnk')]}
+function detail(n,id){const i=S.ideas[n],r=i.res,x=r.v[id],w=vw(id);const src=e=>e.u?(isEx(e.u)?h('span',{},'見本の出典（架空）'):h('a',{href:e.u,target:'_blank',rel:'noopener noreferrer'},e.p||cut(e.u.replace(/^https?:\/\//,''),60))):h('span',{},'出典のURLなし'+(e.p?`（${e.p}）`:''));
+  const radios=h('fieldset',{style:'border:1px solid var(--line);border-radius:8px;padding:8px 14px'},h('legend',{},'分け方を自分で変える'),Object.keys(MARK).map(m=>h('label',{class:'ck'},h('input',{type:'radio',name:'mk',checked:x.m===m,onchange:()=>{x.m=m;x.me=true;x.down=false;save();render()}}),h('span',{},markEl(m),m!=='u'&&h('span',{class:'sub small'},'　'+w[m])))));
+  dialog(`案${n+1}　${w.name}`,[h('p',{},markEl(x.m,x.me?'（自分で変えた）':''),x.t&&'　'+x.t),x.down&&h('div',{class:'stale'},'AIは判定を書いていましたが、出典のURLがないため「まだ分からない」にしました。'),
+    id==='comp'&&r.items.map(p=>h('div',{class:'ev'},h('b',{},p.n),p.p&&h('div',{},'価格：'+p.p),p.d&&h('div',{},'この案とのちがい：'+p.d),h('div',{class:'m'},src({u:p.u,p:''})))),x.ev.map(e=>h('div',{class:'ev'},e.t&&h('div',{},e.t),h('div',{class:'m'},src(e),e.y&&'　'+e.y))),!x.ev.length&&!(id==='comp'&&r.items.length)&&h('p',{class:'sub'},'根拠は書かれていません。'),h('p',{class:'sub small'},'会議や資料で使う数字は、出典を開いて確かめてください。'),radios])}
+function fixPanel(n){const i=S.ideas[n],r=i.res,k=next(r),bad=VIEW.filter(w=>r.v[w.id].m==='c').map(w=>w.name);
+  const doFix=(f,t,x)=>{if(isDemo()){if(n!==0||x>1)return onlyOwn();return demoFix(x)}edit(n,f,t);go('ask')};
+  const own=()=>{if(isDemo())return onlyOwn();const sel=h('select',{},Object.keys(FIELD).map(f=>h('option',{value:f},FIELD[f]))),ta=h('textarea',{rows:3,maxlength:200});const sync=()=>{ta.value=i[sel.value]};sel.addEventListener('change',sync);if(!bad.length||bad.some(b=>/困りごと|お客様/.test(b)))sel.value='who';else sel.value='how';sync();
+    dialog(`案${n+1}を自分で直す`,[h('label',{class:'f'},h('span',{},'変える所（1か所だけ）'),sel),h('label',{class:'f'},h('span',{},'変えたあとの文'),ta)],[btn('やめる',closeDlg),btn('もう一度調べる',()=>{const v=ta.value.trim(),f=sel.value;if(!v||v===i[f].trim()){toast('文を変えてから押してください');return}closeDlg();edit(n,f,v);go('ask')},'pri')])};
+  if(i.stale)return h('section',{class:'card stack'},h('h2',{},`案${n+1}は、直したあとの調べ直しがまだです`),h('div',{class:'row'},btn('指示文の画面へ',()=>go('ask'),'pri'),btn('直す前に戻す',()=>undo(n))));
+  return h('section',{class:'card stack','aria-label':'直す'},h('h2',{},`案${n+1}を1か所だけ直して、もう一度`),bad.length?h('p',{},'心配な所：'+bad.join('・')):null,
+    r.fix.map((f,x)=>btn([h('span',{},`「${FIELD[f.f]}」を変える`),h('b',{},f.t)],()=>doFix(f.f,f.t,x),'opt')),btn(r.fix.length?'自分で考えて直す':'直す所を選ぶ',own,r.fix.length?'lnk':'pri'),i.prev&&btn('前回と今回を並べて見る',()=>{S.cur=n;go('diff')},'lnk'))}
+function askPanel(n){const r=S.ideas[n].res;return h('section',{class:'card stack','aria-label':'お客様に聞くこと'},h('h2',{},`案${n+1}で、お客様に聞くこと`),r.risk&&h('p',{},h('b',{},'いちばん危ない思い込み：'),r.risk),r.qs.length?h('ol',{class:'q'},r.qs.map(q=>h('li',{},q))):h('p',{class:'sub'},'AIの答えに、質問が入っていませんでした。'),btn('まとめの文をコピー',()=>copy(summary(n),'まとめの文をコピーしました')))}
+function tabs(sel,fn){const a=have();return a.length>1?h('div',{class:'tabs',role:'group','aria-label':'案を選ぶ'},a.map(n=>{const k=next(S.ideas[n].res);return btn(['案'+(n+1),h('span',{class:'vs '+k},NEXT[k])],()=>fn(n),null,{'aria-pressed':sel===n?'true':'false'})})):null}
+function vCompare(){const a=have();if(!a.includes(CI))CI=a.includes(S.cur)?S.cur:a[0];S.cur=CI;const set=n=>{CI=S.cur=n;save();const y=scrollY;render();scrollTo(0,y)};
+  const note=h('p',{class:'sub small'},'ネットの下調べで分かるのは、手がかりまでです。本当に困っているかは、お客様に聞いて確かめます。');
+  const stale=n=>S.ideas[n].stale&&h('div',{class:'stale'},'文を直しました。下は直す前の結果です');
+  if(narrow.matches){const i=S.ideas[CI],r=i.res,k=next(r);return[h('h1',{},head()),tabs(CI,set),h('section',{class:'stack'},h('div',{},h('h2',{},`案${CI+1}　${nameOf(CI)}`),h('div',{class:'sub small'},i.who+(i.ai?'（AIが出した案）':'')),stale(CI)),h('div',{class:'card'},h('div',{class:'vd '+k},NEXT[k]),h('div',{},why(r))),h('div',{class:'card'},VIEW.map(w=>h('div',{class:'li'},h('div',{class:'hd'},h('b',{},w.name),markEl(r.v[w.id].m)),cell(CI,w,true))))),askPanel(CI),fixPanel(CI),note,btn('企画書までの道筋を見る',()=>go('road'))]}
+  return[h('h1',{},head()),h('div',{class:'wrap'},h('table',{style:a.length>1?'min-width:820px':''},h('thead',{},h('tr',{},h('th',{scope:'col',style:'width:15%'},h('span',{class:'w'},'見ること')),a.map(n=>h('th',{scope:'col'},h('div',{class:'n'},`案${n+1}　${nameOf(n)}`),h('div',{class:'w'},S.ideas[n].who+(S.ideas[n].ai?'（AIが出した案）':'')),stale(n))))),
+    h('tbody',{},h('tr',{class:'top'},h('th',{scope:'row'},'次の一手'),a.map(n=>{const r=S.ideas[n].res,k=next(r);return h('td',{},h('div',{class:'vd '+k},NEXT[k]),h('div',{},why(r)))})),VIEW.map(w=>h('tr',{},h('th',{scope:'row'},w.name),a.map(n=>h('td',{},cell(n,w))))),h('tr',{},h('th',{scope:'row'},'いちばん危ない思い込み'),a.map(n=>h('td',{},S.ideas[n].res.risk||'書かれていません')))))),note,
+    a.length>1&&h('div',{style:'max-width:620px'},tabs(CI,set)),h('div',{class:'g2'},fixPanel(CI),askPanel(CI)),h('div',{},btn('次の一手の決め方',rules,'lnk'))]}
+function rules(){dialog('次の一手の決め方',[h('p',{},'上から順に確かめ、最初に当てはまったものを出します。'),h('ol',{class:'q'},h('li',{},h('b',{},NEXT.hold),'：心配な材料が4つ以上'),h('li',{},h('b',{},NEXT.chk),'：まだ分からないが3つ以上。または、困りごとか競合が分からない'),h('li',{},h('b',{},NEXT.go),'：困りごとと競合がどちらも良い材料で、良い材料が4つ以上、心配が2つまで'),h('li',{},h('b',{},NEXT.fix),'：そのほか')),h('p',{},'出典のURLがない項目は、AIが良い・心配と答えても「まだ分からない」にします。')])}
+
+/* 直す前と後 */
+function vDiff(){const n=S.cur,i=S.ideas[n],p=i.prev;if(!p){S.view='compare';return vCompare()}const a=next(p.res),b=next(i.res),ch=Object.keys(FIELD).filter(f=>p[f].trim()!==i[f].trim());const ord={g:2,u:1,c:0};
+  const up=VIEW.filter(w=>ord[i.res.v[w.id].m]>ord[p.res.v[w.id].m]).length,dn=VIEW.filter(w=>ord[i.res.v[w.id].m]<ord[p.res.v[w.id].m]).length;
+  const t=a!==b?`案${n+1}は、「${NEXT[a]}」から「${NEXT[b]}」に変わりました`:up||dn?`案${n+1}は、${[up&&`良くなった所が${up}つ`,dn&&`悪くなった所が${dn}つ`].filter(Boolean).join('、')}です`:`案${n+1}は、前回と変わりませんでした`;
+  const memo=h('textarea',{rows:4,maxlength:2000,value:S.memo,'aria-label':'分かったこと',oninput:e=>{S.memo=e.target.value;save()}});
+  const lbl=(w)=>{const o=p.res.v[w.id].m,m=i.res.v[w.id].m;return o===m?h('div',{},MARK[m].join(' ')):h('div',{},markEl(m,'に変わった'))};
+  return[h('h1',{},t),h('div',{style:'display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start'},h('div',{class:'stack',style:'flex:999 1 560px'},h('div',{class:'wrap'},h('table',{},h('thead',{},h('tr',{},h('th',{scope:'col',style:'width:22%'},h('span',{class:'w'},`変えた所：${ch.map(f=>FIELD[f]).join('・')}`)),h('th',{scope:'col'},h('div',{class:'w'},'前回'),h('div',{style:'font-weight:400'},ch.map(f=>h('div',{},p[f]||'（なし）')))),h('th',{scope:'col',class:'now'},h('div',{class:'w'},'今回'),ch.map(f=>h('div',{},i[f]||'（なし）'))))),
+    h('tbody',{},h('tr',{},h('th',{scope:'row'},'次の一手'),h('td',{},h('span',{class:'vs '+a},NEXT[a])),h('td',{class:'now'},h('span',{class:'vd '+b},NEXT[b]))),VIEW.map(w=>h('tr',{},h('th',{scope:'row'},w.name),h('td',{},h('div',{},MARK[p.res.v[w.id].m].join(' ')),h('div',{class:'ex'},p.res.v[w.id].t)),h('td',{class:'now'},lbl(w),h('div',{},i.res.v[w.id].t),btn('根拠を見る',()=>detail(n,w.id),'lnk'))))))),
+      h('div',{class:'row'},btn('この案で見比べる',()=>go('compare'),'pri'),btn('前回の案に戻す',()=>{const keep={who:i.who,pain:i.pain,how:i.how,res:i.res};Object.assign(i,{who:p.who,pain:p.pain,how:p.how,res:p.res,prev:keep,old:null,stale:false});S.log.push({t:`案${n+1}を前回の案に戻した`,r:''});go('compare');toast('前回の案に戻しました')}))),
+    h('aside',{class:'card stack',style:'flex:1 1 280px'},h('h2',{},'試した記録'),h('div',{},S.log.slice(-6).map((l,x)=>h('div',{class:'li'},h('b',{},`${S.log.length-Math.min(6,S.log.length)+x+1}回目`),h('div',{},l.t),l.r&&h('div',{class:'sub small'},l.r)))),h('label',{class:'f'},h('span',{},'分かったこと（自分のメモ）'),memo)))]}
+
+/* 企画書までの道筋 */
+function lit(r){const env=r.v.tail.m!=='u'||r.v.head.m!=='u';return id=>id==='env'?env:r.v[id].m!=='u'}
+function vRoad(){const a=have(),n=a.includes(S.cur)?S.cur:a[0],r=S.ideas[n].res,on=lit(r),all=OUT.flatMap(g=>g[1]),yes=all.filter(x=>on(x[1])).length;
+  const grp=(t,items)=>h('div',{},h('h3',{},t),h('ul',{class:'p'},items));
+  return[h('h1',{},`案${n+1}は、外の調査15項目のうち${yes}項目に手がかりが付きました`),h('p',{},'会社に出す企画書では、ふつう24項目ほどを調べます。15項目は外を調べれば分かること、9項目は社内で決めることです。'),h('div',{style:'max-width:620px'},tabs(n,x=>{S.cur=CI=x;save();render()})),
+    h('section',{class:'card stack'},h('h2',{},'外を調べて分かる 15項目'),h('div',{class:'g3',style:'grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))'},OUT.map(([t,l])=>grp(t,l.map(([x,id])=>h('li',{},on(id)?h('span',{class:'g','aria-label':'手がかりあり'},'○ '):h('span',{class:'u','aria-label':'まだ'},'？ '),x))))),h('p',{class:'sub small'},'○は手がかりが付いた項目、？はまだの項目です。企画書に使うときは、数字の出典と時期を確かめ、競合の数を増やします。')),
+    h('section',{class:'dash stack'},h('h2',{},'社内で決める 9項目'),h('div',{class:'g3',style:'grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))'},INN.map(([t,l])=>grp(t,l.map(x=>h('li',{},x))))),h('p',{class:'sub small'},'ここはAIの下調べでは分かりません。自社の数字と、関わる部門の話が必要です。')),
+    h('div',{class:'g2'},h('section',{class:'card stack'},h('h2',{},'ここまでの結果を持ち帰る'),h('div',{class:'row'},btn('まとめの文をコピー',()=>copy(summary(n),'まとめの文をコピーしました')),btn('企画ファイルを保存',saveFile)),h('p',{class:'sub small'},'企画ファイルは、あとで開いて続きから始めるときに使います。')),
+      h('section',{class:'dark stack'},h('h2',{},'企画書にするなら、有料版で続きから'),h('p',{},'会社の企画書の型に合わせて24項目をそろえ、数字の出典を確かめ、提出前の点検までできる版です。'),PROMO.url?h('a',{href:PROMO.url,target:'_blank',rel:'noopener noreferrer'},PROMO.label):h('p',{},h('b',{},'ただいま準備中です。'),'この企画ファイルを読み込めるようにする予定です。')))]}
+
+/* 持ち帰る */
+function summary(n){const i=S.ideas[n],r=i.res,k=next(r),s=i.stale?i.old:i;return`【企画の下調べ】${nameOf(n)}
+だれの：${s.who}
+どんな困りごとを：${s.pain}
+どう解決するか：${s.how}
+
+次の一手：${NEXT[k]}（${why(r)}）
+
+${VIEW.map(w=>{const x=r.v[w.id];return`${MARK[x.m][0]} ${w.name}：${MARK[x.m][1]}${x.me?'（自分で判断）':''}${x.t?'。'+x.t:''}`+(w.id==='comp'?r.items.map(p=>`\n　・${p.n}${p.p?`　${p.p}`:''}${p.d?`　${p.d}`:''}${p.u?`\n　　${isEx(p.u)?'見本の出典（架空）':p.u}`:''}`).join(''):'')+x.ev.map(e=>`\n　・${[e.t,e.p,e.y].filter(Boolean).join(' / ')}${e.u?`\n　　${isEx(e.u)?'見本の出典（架空）':e.u}`:''}`).join('')}).join('\n')}
+
+いちばん危ない思い込み：${r.risk||'（なし）'}
+お客様に聞くこと：
+${r.qs.map((q,x)=>`${x+1}. ${q}`).join('\n')||'（なし）'}
+
+※AIによるネットの下調べです。数字は出典を開いて確かめてください。`}
+function saveFile(){if(isDemo()){toast('見本は保存できません。自分の案で使えます');return}const d=new Date(),z=x=>String(x).padStart(2,'0');download(`企画の下調べ_${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.json`,JSON.stringify({app:'kikaku-chosa',kind:'shitashirabe',version:VERSION,saved:d.toISOString(),data:S},null,1));toast('企画ファイルを保存しました')}
+function openFile(f){if(!f)return;if(f.size>3e6){toast('ファイルが大きすぎます');return}f.text().then(t=>{const j=JSON.parse(t);if(j.app!=='kikaku-chosa'||j.kind!=='shitashirabe')throw 0;const s=cleanS(j.data);if(!s)throw 0;const was=isDemo()?OWN:S;OWN=null;S=s;closeDlg();paste='';CI=S.cur;go(have().length?'compare':'ideas');toast('企画ファイルを開きました','元に戻す',()=>{S=was;save();CI=S.cur;go(S.view)})}).catch(()=>toast('このツールの企画ファイルではないようです'))}
+function fileDlg(){const inp=h('input',{type:'file',accept:'.json,application/json',hidden:true,onchange:e=>openFile(e.target.files[0])});
+  dialog('保存・読み込み',[h('div',{class:'row'},btn('企画ファイルを保存',saveFile),btn('企画ファイルを開く',()=>inp.click()),inp),
+    h('label',{class:'ck'},h('input',{type:'checkbox',checked:keep,onchange:e=>{const on=e.target.checked,data=isDemo()?OWN:S;try{store(keep).removeItem(KEY);keep=on;if(on)localStorage.setItem(KEYP,'1');else localStorage.removeItem(KEYP);store(keep).setItem(KEY,JSON.stringify(data))}catch(x){}}}),h('span',{},'このブラウザに残しておく',h('span',{class:'sub small',style:'display:block'},'オフのときは、タブを閉じると消えます。共用のパソコンではオフのままにしてください。'))),
+    h('div',{},btn('すべて消して、最初から',()=>dialog('すべて消しますか？',h('p',{},'書いた案、結果、試した記録がすべて消えます。元に戻せません。'),[btn('やめる',closeDlg),btn('すべて消す',()=>{OWN=null;S=fresh();paste='';closeDlg();go('ideas');toast('すべて消しました')},'pri')])))])}
+
+/* ===== 見本（会社・商品・数字はすべて架空） ===== */
+const DEMO=`【案1】備品の置き場所アプリ
+困りごと｜良い｜探す時間は1人あたり月2時間ほど
+根拠｜備品を探す時間は1人あたり月2時間という回答が最も多い｜架空の総務アンケート｜2026年｜https://example.com/a1
+根拠｜置き場所が分からず買い直した経験がある会社は4割｜架空の備品管理調査｜2025年｜https://example.com/a2
+お客様の数｜良い｜当てはまる会社は約80万社
+根拠｜従業員10〜50人の会社は約80万社｜架空の企業統計｜2025年｜https://example.com/a3
+代わりの手段｜心配｜7割はExcelの台帳で足りている
+根拠｜備品の管理に表計算ソフトを使う会社は7割で、不満は少ない｜架空の備品管理調査｜2025年｜https://example.com/a2
+競合｜心配｜写真で記録できるアプリがすでに広い
+似た商品｜A社 備品ノート｜月3,000円〜｜写真の記録はすでにある｜https://example.com/a4
+似た商品｜B社 棚番くん｜無料〜｜小さな会社向けで、同じお客様｜https://example.com/a5
+価格｜良い｜月3,000円前後が中心
+根拠｜小さな会社向けは月3,000円前後の商品が多い｜架空の比較サイト｜2026年｜https://example.com/a6
+追い風｜良い｜席を決めない会社が増え、物が動く
+根拠｜席を決めない会社は3年で2割から3割に増えた｜架空のオフィス調査｜2026年｜https://example.com/a7
+向かい風｜心配｜総務の人手が減り、新しい道具を入れにくい
+根拠｜総務の担当が1人だけの会社が増えている｜架空の総務アンケート｜2026年｜https://example.com/a1
+危ない思い込み｜写真を撮る手間を、社員が続けてくれる
+聞くこと｜最後に備品を探したのはいつで、どうやって見つけましたか
+聞くこと｜今の台帳は、だれがいつ直していますか
+聞くこと｜台帳を直すのをやめてしまったことはありますか
+直し方｜だれの｜現場が3か所以上ある工事会社の備品担当
+直し方｜どう解決するか｜今のExcelの台帳に、写真だけ足せるようにする
+【案2】返却を知らせる札
+困りごと｜良い｜返却の遅れを毎月経験する会社が6割
+根拠｜機材の返却が毎月遅れると答えた会社は6割｜架空のイベント業調査｜2026年｜https://example.com/b1
+根拠｜催促の電話は1件あたり平均15分かかる｜架空のイベント業調査｜2026年｜https://example.com/b1
+お客様の数｜心配｜当てはまる会社は約4千社と少なめ
+根拠｜機材を貸し出すイベント会社は約4千社｜架空の業界団体｜2025年｜https://example.com/b2
+代わりの手段｜良い｜紙の控えと電話が中心で、不満が多い
+根拠｜紙の控えで管理する会社の半数が、見落としを経験｜架空のイベント業調査｜2026年｜https://example.com/b1
+競合｜良い｜在庫管理はあるが、借りた人に知らせない
+似た商品｜C社 レンタル台帳｜月12,000円〜｜返却日の知らせは、担当者にしか届かない｜https://example.com/b3
+似た商品｜D社 機材タグ｜1枚400円〜｜場所は分かるが、返却日は扱わない｜https://example.com/b4
+価格｜良い｜月1万円台の商品が使われている
+根拠｜機材の管理に月1万円台を払う会社が多い｜架空の比較サイト｜2026年｜https://example.com/b5
+追い風｜良い｜貸し出しの件数が3年続けて増加
+根拠｜機材の貸し出しは3年続けて増えている｜架空の業界団体｜2026年｜https://example.com/b2
+向かい風｜不明｜調べた言葉：機材レンタル 規制 電池
+危ない思い込み｜借りた人が、知らせを見てすぐ返す
+聞くこと｜最近、返却が遅れたのはいつですか
+聞くこと｜そのとき、どうやって返してもらいましたか
+聞くこと｜その手間を減らすために、何か試しましたか
+直し方｜だれの｜工具を現場に貸し出す建設機械のレンタル会社
+直し方｜どう解決するか｜札を付けず、貸し出し伝票の番号だけで知らせる
+【案3】買い物リストの棚札
+だれの｜保育園の先生
+どんな困りごとを｜消耗品の買い忘れが多い
+どう解決するか｜残りが減ると、買い物リストができる棚札
+困りごと｜不明｜調べた言葉：保育園 消耗品 買い忘れ
+お客様の数｜良い｜当てはまる園は約3万か所
+根拠｜保育園とこども園は合わせて約3万か所｜架空の保育統計｜2025年｜https://example.com/c1
+代わりの手段｜不明｜調べた言葉：保育園 備品 発注 方法
+競合｜心配｜定期便で届くサービスが広がっている
+似た商品｜E社 園の定期便｜月5,000円〜｜頼まなくても届くので、買い忘れがない｜https://example.com/c2
+価格｜良い｜月5,000円ほどの定期便が使われている
+根拠｜消耗品の定期便は月5,000円からが多い｜架空の比較サイト｜2026年｜https://example.com/c2
+追い風｜不明｜調べた言葉：保育園 事務 負担 変化
+向かい風｜心配｜年度の途中で予算を増やしにくい
+根拠｜道具の購入は年度の初めに決める園が8割｜架空の保育アンケート｜2025年｜https://example.com/c3
+危ない思い込み｜買い忘れが、先生の大きな負担になっている
+聞くこと｜最近、消耗品が足りなくなったのはいつですか
+聞くこと｜そのとき、だれがどうやって用意しましたか
+聞くこと｜買う物は、だれがいつ決めていますか
+直し方｜だれの｜給食の食材を毎日発注する園の調理担当
+直し方｜どんな困りごとを｜年度末に消耗品が余り、予算をむだにする`;
+const DEMOFIX=[`【案1】現場の備品さがし
+困りごと｜良い｜現場をまたぐ貸し借りで、探す時間が長い
+根拠｜工具や備品を探す時間は1人あたり月5時間｜架空の現場調査｜2026年｜https://example.com/d1
+お客様の数｜心配｜当てはまる会社は約5万社に減る
+根拠｜現場を3か所以上持つ工事会社は約5万社｜架空の企業統計｜2025年｜https://example.com/d2
+代わりの手段｜良い｜台帳が現場ごとに分かれ、追いつかない
+根拠｜現場ごとに別の台帳を使う会社が6割｜架空の現場調査｜2026年｜https://example.com/d1
+競合｜良い｜似た商品は、1か所での利用が前提
+似た商品｜A社 備品ノート｜月3,000円〜｜現場をまたぐ貸し借りは記録できない｜https://example.com/a4
+似た商品｜D社 機材タグ｜1枚400円〜｜札を付けた物しか分からない｜https://example.com/b4
+価格｜良い｜現場1か所あたり月2,000円の例がある
+根拠｜工事会社向けは、現場の数で料金が決まる商品が多い｜架空の比較サイト｜2026年｜https://example.com/a6
+追い風｜良い｜貸し借りの記録を求める元請けが増えた
+根拠｜工具の貸し借りの記録を求める現場が増えている｜架空の業界団体｜2026年｜https://example.com/d3
+向かい風｜良い｜大きな向かい風は見つからない
+根拠｜関係する規制の変更は、2年先まで予定されていない｜架空の業界団体｜2026年｜https://example.com/d3
+危ない思い込み｜現場の人が、手袋をしたまま写真を撮れる
+聞くこと｜最近、別の現場に工具を取りに行ったのはいつですか
+聞くこと｜貸した工具は、今どうやって記録していますか
+聞くこと｜見つからなかった工具は、そのあとどうしましたか
+直し方｜だれの｜現場が10か所以上ある工事会社の資材部門
+直し方｜どう解決するか｜写真のかわりに、声で置き場所を記録する`,`【案1】Excel台帳の写真メモ
+困りごと｜良い｜探す時間は1人あたり月2時間ほど
+根拠｜備品を探す時間は1人あたり月2時間という回答が最も多い｜架空の総務アンケート｜2026年｜https://example.com/a1
+お客様の数｜良い｜当てはまる会社は約80万社
+根拠｜従業員10〜50人の会社は約80万社｜架空の企業統計｜2025年｜https://example.com/a3
+代わりの手段｜良い｜今の台帳を使ったまま、不満だけ減らせる
+根拠｜台帳の不満の1位は「場所の説明が文字だけ」｜架空の備品管理調査｜2025年｜https://example.com/a2
+競合｜心配｜表計算ソフトの写真機能で、ほぼ同じことができる
+似た商品｜表計算ソフトの写真機能｜追加の費用なし｜セルに写真を入れられる｜https://example.com/e1
+価格｜心配｜無料の機能と比べられ、お金をもらいにくい
+根拠｜台帳の追加機能にお金を払う会社は1割｜架空の備品管理調査｜2025年｜https://example.com/a2
+追い風｜良い｜席を決めない会社が増え、物が動く
+根拠｜席を決めない会社は3年で2割から3割に増えた｜架空のオフィス調査｜2026年｜https://example.com/a7
+向かい風｜良い｜今の台帳のままなので、入れる手間が小さい
+根拠｜新しい道具を入れない理由の1位は、覚える手間｜架空の総務アンケート｜2026年｜https://example.com/a1
+危ない思い込み｜台帳を直す人が、写真も撮ってくれる
+聞くこと｜台帳に写真を入れようとしたことはありますか
+聞くこと｜台帳のどの欄が、いちばん使われていますか
+聞くこと｜台帳を見ても見つからなかったのは、いつですか
+直し方｜だれの｜備品の数が500点をこえる会社の総務担当
+直し方｜どう解決するか｜台帳の写真を、毎月自動で点検する`];
+const DTXT=[['従業員50人以下の会社の総務担当','備品の置き場所が分からず、探すのに時間がかかる','写真を撮るだけで、置き場所を記録できるアプリ'],['機材を貸し出すイベント会社の現場担当','貸した機材が、期限までに戻ってこない','返却日が近づくと、借りた人に自動で知らせる札']];
+function demoState(){const own=S,s=fresh();DTXT.forEach((d,n)=>{[s.ideas[n].who,s.ideas[n].pain,s.ideas[n].how]=d});S=s;take(DEMO,true);S=own;s.cur=0;CI=0;return s}
+function demoPrompt(){const own=S,s=fresh();DTXT.forEach((d,n)=>{[s.ideas[n].who,s.ideas[n].pain,s.ideas[n].how]=d});S=s;const p=prompt();S=own;return p}
+function demoFix(x){const i=S.ideas[0];if(i.prev){const s=demoState();s.log=S.log;S.ideas[0]=s.ideas[0]}const j=S.ideas[0],f=j.res.fix[x];j.old={who:j.who,pain:j.pain,how:j.how,res:j.res};j[f.f]=f.t;j.stale=true;take(DEMOFIX[x],true);S.cur=CI=0;go('diff')}
+
+$('bFile').addEventListener('click',fileDlg);
+put($('foot'),h('div',{},'このページは外部と通信しません。書いた案は、はじめの設定ではタブを閉じると消えます。'),h('div',{},'AIに貼る指示文は、各社のAI利用のルールに従って使ってください。AIの答えには誤りが入ることがあります。'),h('div',{},'ちょい楽ツール工房　v'+VERSION));
+narrow.addEventListener('change',()=>render());
+CI=S.cur;render();
+</script>
+</body>
+</html>
